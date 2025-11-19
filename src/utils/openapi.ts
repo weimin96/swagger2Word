@@ -311,13 +311,23 @@ function schemaToFields(
   swagger: any,
   schema: any,
   parent: string = '',
-  required: Set<string> = new Set()
+  required: Set<string> = new Set(),
+  visitedRefs: Set<string> = new Set()
 ): Array<{ name: string; type: string; required: boolean; desc: string }> {
   const out: Array<{ name: string; type: string; required: boolean; desc: string }> = []
   if (!schema) return out
   if (schema.$ref) {
+    // 检测循环引用
+    if (visitedRefs.has(schema.$ref)) {
+      // 如果已经访问过这个引用，返回一个标记字段表示循环引用
+      return parent ? [{ name: parent, type: 'Circular Reference', required: false, desc: '循环引用' }] : []
+    }
     const resolved = resolveRef(swagger, schema.$ref)
-    return schemaToFields(swagger, resolved, parent, required)
+    if (!resolved) return out
+    // 创建新的visitedRefs集合，包含当前引用
+    const newVisitedRefs = new Set(visitedRefs)
+    newVisitedRefs.add(schema.$ref)
+    return schemaToFields(swagger, resolved, parent, required, newVisitedRefs)
   }
   if (schema.type === 'object') {
     const props = schema.properties || {}
@@ -336,7 +346,8 @@ function schemaToFields(
             swagger,
             nextSchema,
             name + (p.type === 'array' ? '[]' : ''),
-            new Set(p.required || [])
+            new Set(p.required || []),
+            visitedRefs
           )
         )
       }
@@ -347,7 +358,19 @@ function schemaToFields(
     const name = parent ? `${parent}[]` : 'items'
     const type = fieldTypeText(schema)
     out.push({ name, type, required: false, desc: '' })
-    return out.concat(schemaToFields(swagger, schema.items, name, required))
+    // 处理数组元素的schema
+    if (schema.items) {
+      out.push(
+        ...schemaToFields(
+          swagger,
+          schema.items,
+          name,
+          new Set(),
+          visitedRefs
+        )
+      )
+    }
+    return out
   }
   const type = fieldTypeText(schema)
   out.push({ name: parent || '', type, required: false, desc: schema.description || '' })
