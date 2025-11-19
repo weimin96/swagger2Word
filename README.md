@@ -7,7 +7,6 @@
 ![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=flat&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 
-![License](https://img.shields.io/badge/license-MIT-green?style=flat)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat)
 
 </div>
@@ -110,7 +109,7 @@ pnpm build
 
 ## 许可证
 
-本项目基于 [MIT](LICENSE) 许可证开源。
+本项目基于 [Apache License 2.0](LICENSE) 许可证开源。
 
 ---
 

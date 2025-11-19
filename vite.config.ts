@@ -30,5 +30,21 @@ export default defineConfig({
     reportCompressedSize: false,
     // 单个 chunk 文件的大小超过 2048kB 时发出警告
     chunkSizeWarningLimit: 2048,
+    // 将docs目录中的文件作为静态资源处理
+    rollupOptions: {
+      output: {
+        assetFileNames: (assetInfo) => {
+          // 将docs目录下的文件保持原始路径结构
+          if (assetInfo.name?.includes('docs/')) {
+            return '[name].[ext]'
+          }
+          return 'assets/[name].[hash].[ext]'
+        },
+      },
+    },
   },
+  // 公共文件配置
+  publicDir: 'public',
+  // 确保docs目录中的文件被正确处理
+  assetsInclude: ['docs/**/*'],
 })
