@@ -1,0 +1,91 @@
+{
+  // TypeScript 配置文件 - 合并应用程序和 Node.js 环境配置
+  // 继承 Vue 官方推荐的浏览器环境配置
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+
+  "compilerOptions": {
+    // 编译缓存文件位置，提高增量编译性能
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
+
+    // 目标 JavaScript 版本 - ES2023 提供最新的语言特性
+    "target": "ES2023",
+    
+    // 包含的库文件 - 使用 ES2023 标准库
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    
+    // 模块系统 - 使用 ESNext 模块语法 (import/export)
+    "module": "ESNext",
+
+    // 包含的类型定义 - 同时支持 Vite 客户端和 Node.js 类型
+    "types": ["vite/client", "node"],
+    
+    // 跳过库文件检查 - 提高编译速度，跳过 node_modules 中的 .d.ts 文件检查
+    "skipLibCheck": true,
+
+    /* Bundler 模式配置 - 专为现代打包工具优化 */
+    // 模块解析策略 - 使用打包工具模式，支持 package.json exports 字段
+    "moduleResolution": "bundler",
+    
+    // 允许导入 TypeScript 扩展名 - 支持 import "./file.ts" 语法
+    "allowImportingTsExtensions": true,
+    
+    // 保持模块语法不变 - 确保 import 语句保持原样，不转换为 require
+    "verbatimModuleSyntax": true,
+    
+    // 强制模块检测 - 将所有文件视为模块，避免意外创建全局变量
+    "moduleDetection": "force",
+    
+    // 不输出编译文件 - 由 Vite 负责实际的编译和打包
+    "noEmit": true,
+
+    /* 路径映射配置 */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+
+    /* 代码质量检查 - 严格的类型检查规则 */
+    // 启用所有严格类型检查选项 - 确保类型安全
+    "strict": true,
+
+    // 禁止未使用的局部变量 - 帮助清理无用代码，保持代码整洁
+    "noUnusedLocals": true,
+    
+    // 禁止未使用的函数参数 - 提高代码质量，避免参数污染
+    "noUnusedParameters": true,
+    
+    // 只允许可擦除的语法 - 确保 TypeScript 代码可以正确编译为 JavaScript
+    "erasableSyntaxOnly": true,
+    
+    // switch 语句必须包含所有情况 - 避免遗漏 case 分支，提高代码健壮性
+    "noFallthroughCasesInSwitch": true,
+    
+    // 禁止未检查的副作用导入 - 确保导入有明确的用途，避免无用导入
+    "noUncheckedSideEffectImports": true,
+
+    // 允许 JavaScript 文件 - 支持渐进式迁移
+    "allowJs": true,
+    
+    // 检查 JavaScript 文件 - 对 JS 文件也进行类型检查
+    "checkJs": false
+  },
+
+  // 包含的文件 - 涵盖所有源代码文件和配置文件
+  "include": [
+    "src/**/*.ts",      // TypeScript 源文件
+    "src/**/*.tsx",     // React/TSX 文件 (如需要)
+    "src/**/*.vue",     // Vue 单文件组件
+    "src/**/*.js",      // JavaScript 源文件
+    "src/**/*.jsx",     // React JSX 文件
+    "vite.config.ts",   // Vite 配置文件
+    "*.d.ts"            // 类型声明文件
+  ],
+  
+  // 排除的文件和目录
+  "exclude": [
+    "node_modules",     // 依赖包目录
+    "dist",             // 构建输出目录
+    "build",            // 构建目录
+    ".*/"               // 隐藏目录
+  ]
+}
